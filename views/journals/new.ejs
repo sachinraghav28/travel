@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Journal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <div class="container mt-5">
+        <h2>Create New Journal Entry</h2>
+        <form action="/journal" method="POST" novalidate>
+            <div class="form-group">
+                <label for="destination">Destination</label>
+                <input type="text" class="form-control" id="destination" name="destination" required>
+                <div class="invalid-feedback">
+                    Please enter a destination.
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="arrivalDate">Arrival Date</label>
+                <input type="date" class="form-control" id="arrivalDate" name="arrivalDate" required>
+                <div class="invalid-feedback">
+                    Please select an arrival date.
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="departureDate">Departure Date</label>
+                <input type="date" class="form-control" id="departureDate" name="departureDate" required>
+                <div class="invalid-feedback">
+                    Please select a departure date.
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="experience">Experience</label>
+                <textarea class="form-control" id="experience" name="experience" rows="3" required></textarea>
+                <div class="invalid-feedback">
+                    Please describe your experience.
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="rating">Rating</label>
+                <select class="form-control" id="rating" name="rating" required>
+                    <option value="">Choose...</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+                <div class="invalid-feedback">
+                    Please select a rating.
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Journal</button>
+        </form>
+    </div>
+    <%- include('../partials/footer') %>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="/js/validation.js"></script>
+</body>
+</html>
